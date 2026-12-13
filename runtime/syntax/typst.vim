@@ -101,7 +101,7 @@ syntax cluster typstExprConstants
       \ contains=typstExprConstant
       \ ,typstExprNumber
       \ ,typstExprString
-      \ ,typstExprLabel
+      \ ,typstMarkupLabel
 
 syntax match typstExprConstant
       \ contained
@@ -120,10 +120,6 @@ syntax match typstExprNumberType
       \ contained
       \ nextgroup=typstExprOp,typstExprOpSym,@typstExpr
       \ /\v%(pt|mm|cm|in|em|deg|rad|\%|fr)>?/
-
-syntax match typstExprLabel
-      \ contained
-      \ /\v\<\K%(\k*-*)*\>/
 
 
 syntax cluster typstMarkup
