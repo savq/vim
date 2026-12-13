@@ -245,9 +245,6 @@ syntax cluster typstMath
       \ ,typstMathIdentifier
       \ ,typstMathFunction
       \ ,typstMathNumber
-      \ ,typstMathSymbol
-      \ ,typstMathBold
-      \ ,typstMathScripts
       \ ,typstMathQuote
       \ ,@typstComment
 
@@ -289,7 +286,6 @@ hi def link typstMathSymbol Statement
 hi def link typstExprStart Special
 hi def link typstExprOp Statement
 hi def link typstExprBareVar Identifier
-hi def link typstExprEmbeddedBareVar Identifier
 hi def link typstExprFunc Function
 hi def link typstExprCommand Statement
 hi def link typstExprConstant Constant
