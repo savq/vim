@@ -135,13 +135,11 @@ syntax cluster typstMarkup
       \ ,typstMarkupBold
       \ ,typstMarkupItalic
       \ ,typstMarkupBoldItalic
-      \ ,typstMarkupBackslash
       \ ,typstMarkupLinebreak
       \ ,typstMarkupNonbreakingSpace
       \ ,typstMarkupShy
       \ ,typstMarkupDash
       \ ,typstMarkupEllipsis
-      \ ,typstMarkupBackslash
       \ ,typstMarkupEscape
 
 syntax region typstMarkupRawInline
@@ -230,7 +228,6 @@ syn region typstMarkupBoldItalic
       \ end=+\*_\($\|[[:space:]-.,:;!?"'/\\>)\]}]\)\@1=+
       \ concealends contains=typstMarkupLabel,@Spell
 
-syntax match typstMarkupBackslash /\\\\/
 syntax match typstMarkupLinebreak /\\\%(\s\|$\)/
 syntax match typstMarkupNonbreakingSpace /\~/
 syntax match typstMarkupShy /-?/
