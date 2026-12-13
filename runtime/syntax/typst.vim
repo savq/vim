@@ -19,7 +19,7 @@ syntax cluster typstExpr
       \ contains=typstExprCodeBlock
       \ ,typstExprFunc
       \ ,typstExprContentBlock
-      \ ,typstExprBraces
+      \ ,typstExprCollection
       \ ,typstExprColon
       \ ,typstExprDot
       \ ,typstExprCommand
@@ -47,11 +47,12 @@ syntax match typstExprVar /\k\+/
       \ contained
       \ nextgroup=typstExprOp,typstExprOpSym,@typstExpr
 
-syntax region typstExprBraces
+syntax region typstExprCollection
       \ skipwhite
       \ contained
       \ contains=@typstExpr
       \ nextgroup=typstExprOp,typstExprOpSym,@typstExpr
+      \ matchgroup=typstExprParen
       \ start=/(/
       \ end=/)/
 
@@ -77,6 +78,7 @@ syntax region typstExprCodeBlock
       \ skipwhite
       \ contained
       \ contains=@typstExpr
+      \ matchgroup=typstExprBrace
       \ start=/{/
       \ end=/}/
 
@@ -86,7 +88,7 @@ syntax region typstExprContentBlock
       \ extend
       \ contains=@typstMarkup,typstExprStart,typstMarkupMath
       \ nextgroup=@typstExpr
-      \ matchgroup=NONE
+      \ matchgroup=typstExprBracket
       \ start=/\[/
       \ end=/\]/
 
@@ -94,7 +96,7 @@ syntax match typstExprFunc
       \ skipwhite
       \ contained
       \ contains=typstExprDot
-      \ nextgroup=typstExprBraces,typstExprContentBlock,@typstExpr
+      \ nextgroup=typstExprCollection,typstExprContentBlock,@typstExpr
       \ /\k\+\%(\.\k\+\)*[[(]\@=/
 
 syntax cluster typstExprConstants
