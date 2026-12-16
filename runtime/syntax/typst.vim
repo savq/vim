@@ -125,10 +125,6 @@ syntax match typstExprLabel
       \ contained
       \ /\v\<\K%(\k*-*)*\>/
 
-syntax region typstMarkupDollar
-      \ matchgroup=typstMarkupDollar start=/\\\@1<!\$/ end=/\\\@1<!\$/
-      \ contains=@typstMath
-
 
 syntax cluster typstMarkup
       \ contains=typstMarkupRawInline
@@ -146,7 +142,6 @@ syntax cluster typstMarkup
       \ ,typstMarkupBackslash
       \ ,typstMarkupLinebreak
       \ ,typstMarkupNonbreakingSpace
-      \ ,@typstMarkupDollar
       \ ,typstMarkupShy
       \ ,typstMarkupDash
       \ ,typstMarkupEllipsis
